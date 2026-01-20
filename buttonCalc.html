@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Number 1 : <input type="text" id="num1"><br>
+    Number 2 : <input type="text" id="num2"><br>
+    Result : <input type="text " id="num3"><br>
+    <button id="btn1">Add</button>
+    <button id="btn2">Subtract</button>
+    <button id="btn3">Multiply</button>
+    <button id="btn4">Divide</button>
+
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <h1 id="res3"></h1>
+    <h1 id="res4"></h1>
+    <script>
+        var bt1 = document.getElementById("btn1")
+        var bt2 = document.getElementById("btn2")
+        var bt3 = document.getElementById("btn3")
+        var bt4 = document.getElementById("btn4")
+         function sum()
+        {
+            var a= parseInt(document.getElementById("num1").value)
+            var b= parseInt(document.getElementById("num2").value)
+            s=a+b
+            document.getElementById("num3").value=s
+            document.getElementById("res1").innerHTML= "Sum :" +s
+        }
+        function subtract()
+        {
+            var a= parseInt(document.getElementById("num1").value)
+            var b= parseInt(document.getElementById("num2").value)
+            sub=a-b
+            document.getElementById("num3").value=sub
+            document.getElementById("res2").innerHTML= "Subtract :" +sub
+        }
+        function multiply()
+        {
+            var a= parseInt(document.getElementById("num1").value)
+            var b= parseInt(document.getElementById("num2").value)
+            m=a*b
+            document.getElementById("num3").value=m
+            document.getElementById("res3").innerHTML= "Multiply :"+m
+        }
+        function divide()
+        {
+            var a= parseInt(document.getElementById("num1").value)
+            var b= parseInt(document.getElementById("num2").value)
+            d= a/b
+            document.getElementById("num3").value=d
+            document.getElementById("res4").innerHTML= "Divide :"+d
+        }
+        bt1.addEventListener("click",sum)
+        bt2.addEventListener("click",subtract)
+        bt3.addEventListener("click",multiply)
+        bt4.addEventListener("click",divide)
+    </script>
+</body>
+</html>

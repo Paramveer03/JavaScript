@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var a=parseInt(prompt("x coordinate"))
+        var b=parseInt(prompt(" y coordinate"))
+        
+        if(a==0){
+            if(b==0){
+                document.write(`origin`)
+            }
+        }
+        else if(a==1 && b==1){
+            document.write(`xy plane and lies in first quadrant`)
+
+        }
+        else if(a==-1 && b==1){
+            document.write(`xy plane lies in second quadrant`)
+        }
+        else if(a==-1 && b==-1){
+            document.write(`xy plane lies in 3rd quadrant`)
+
+            
+        }
+        else if(a==1 && b==-1){
+            document.write(`xy plane lies in 4th quadrant`)
+        }
+    </script>
+</body>
+</html>

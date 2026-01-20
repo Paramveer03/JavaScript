@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+  <h3>First Name</h3><input type="text" name="first_name" id="num1" ><br>
+  <h3>Last Name</h3><input type="text" name="last_name" id="num2"><br>
+  <h3>E-mail</h3><input type="email" name="email" id="num3"><br>
+  <h3>password</h3><input type="password" name="password" id="num4"><br>
+  <h3>Father's Name</h3><input type="text" name="father_name" id="num5"><br>
+  <h3>Mother's Name</h3><input type="text" name="mother_name" id="num6"><br><br>
+
+  <button onclick="show()">Submit</button>
+  <button onclick="clr()">Clear</button>
+
+  <h2 id="res1"></h2>
+  <h2 id="res2"></h2>
+  <h2 id="res3"></h2>
+  <h2 id="res4"></h2>
+  <h2 id="res5"></h2>
+  <h2 id="res6"></h2>
+  <script>
+    function clr(){
+        document.getElementById("num1").value=""
+        document.getElementById("num2").value=""
+        document.getElementById("num3").value=""
+        document.getElementById("num4").value=""
+        document.getElementById("num5").value=""
+        document.getElementById("num6").value=""
+    }
+    function show(){
+      let a= document.getElementById("num1").value
+        document.getElementById("res1").innerHTML="First Name : "+a
+
+        b= document.getElementById("num2").value
+        document.getElementById("res2").innerHTML="Last Name : "+b
+
+        c= document.getElementById("num3").value
+        document.getElementById("res3").innerHTML="E-mail : "+c
+
+        d= document.getElementById("num4").value
+        document.getElementById("res4").innerHTML="Password : "+d
+
+        e= document.getElementById("num5").value
+        document.getElementById("res5").innerHTML="Father's Name : "+e
+
+        f= document.getElementById("num6").value
+        document.getElementById("res6").innerHTML="Mother's Name : "+f
+    }
+
+  </script>
+</body>
+</html>

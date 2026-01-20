@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Enter Number of Elements <input type="text" id="num1"><br>
+    <button onclick="getArray()">Input Array</button>
+    <button onclick="show()">Show Array</button>
+    <button onclick="Add()">Push</button>
+    <button onclick="del()">Pop</button>
+    <h1 id="res"></h1>
+    <script>
+        var fr = [];
+        function getArray()
+        {
+            var n = parseInt(document.getElementById("num1").value)
+            for(var i=0; i<n; i++)
+            {
+                fr[i] = prompt("Enter Element at Index : "+i)
+            }
+        }
+        function show()
+        {
+       
+            document.getElementById("res").innerHTML = fr.join("<br>"); 
+        }
+        function Add()
+        {
+            var ele = prompt("Enter Item You want to insert")
+            fr.unshift(ele)
+            document.getElementById("res").innerHTML = fr.join("<br>"); 
+        }
+        function del()
+        {
+            fr.shift()
+            document.getElementById("res").innerHTML = fr.join("<br>"); 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    number 1= <input type="text" id="num1"><br>
+    number 2= <input type="text" id="num2"><br>
+    Result= <input type="text" id="num3"><br><br>
+    <button onclick="calculate(event)" name="+">Add</button>
+    <button onclick="calculate(event)" name="-">Subtract</button>
+    <button onclick="calculate(event)" name="*">Multiply</button>
+    <button onclick="calculate(event)" name="/">Divide</button>
+    <button onclick="clr()">Clear</button>
+
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <h1 id="res3"></h1>
+    <h1 id="res4"></h1>
+    <script>
+        function clr()
+        {
+            document.getElementById("num1").value=""
+            document.getElementById("num2").value=""
+            document.getElementById("res1").innerHTML=""
+            document.getElementById("res2").innerHTML=""
+            document.getElementById("res3").innerHTML=""
+            document.getElementById("res4").innerHTML=""
+            document.getElementById("num3").value=""
+
+        }
+        function calculate(e){
+            var a= parseInt(document.getElementById("num1").value)
+            var b= parseInt(document.getElementById("num2").value)
+            var btn= e.target.name
+
+            switch(btn)
+            {
+                case "+": s=a+b
+                document.getElementById("num3").value=s
+                document.getElementById("res1").innerHTML="Sum = "+s
+                break
+                
+                case "-": sub= a-b
+                document.getElementById("num3").value=sub
+                document.getElementById("res2").innerHTML="Subtract ="+sub
+                break
+               
+                case "*": m= a*b
+                document.getElementById("num3").value=sub
+                document.getElementById("res3").innerHTML="MUltiply ="+m
+                break
+             
+                case "/": d= a/b
+                document.getElementById("num3").value=d
+                document.getElementById("res4").innerHTML="Divide ="+d
+                break
+
+                
+            }
+        }
+    </script>
+
+</body>
+</html>

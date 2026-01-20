@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+1st side: <input type="text" id="num1"><br>
+2nd side: <input type="text " id="num2"><br>
+3rd side: <input type="text" id="num3"><br>
+Result: <input type="text" id="num4"><bR>
+<button onclick="triangle(event)">validation</button>
+<button onclick="triangle(event)">greater side</button>
+<button onclick="triangle(event)">volume</button>
+<button onclick="clear1()">clear</button>
+<h1 id="res1"></h1>
+<h1 id="res2"></h1>
+<h1 id="res3"></h1>
+    
+</body>
+</html>
+<script>
+    function clear1()
+    {
+        document.getElementById("num1").value=""
+        document.getElementById("num2").value=""
+        document.getElementById("num3").value=""
+        document.getElementById("num4").value=""
+        document.getElementById("res1").value=""
+        document.getElementById("res2").value=""
+        document.getElementById("res3").value=""
+    }
+    function triangle(e)
+    {
+        var a=parseInt(document.getElementById("num1").value)
+        var b=parseInt(document.getElementById("num2").value)
+        var c=parseInt(document.getElementById("num3").value)
+        var btn=e.target.name
+        
+        
+            
+            
+                if(a+b>c || b+c>a || a+c>b)
+                {
+                    document.getElementById("num4").value="triangle is valid"
+                }
+                
+                
+                else if(a+b<c || b+c<a || a+c<b)
+                {
+                    document.getElementById("num4").value="triangle is not valid"
+                }
+                
+                
+                else if(a>b && a>c)
+                {
+                    document.getElementById("num4").value="a is the greatest side"
+                }
+                else if(b>a && b>c)
+                {
+                    document.getElementById("num4").value="b is the greatest side"
+                }
+                else if(c>a && c>b)
+                {
+                    document.getElementById("num4").value="c is the greatest side"
+                }
+                
+                else
+                {
+
+                
+                    v=a*b*c
+                    document.getElementById("num4").value=v
+                    document.getElementById("num4").innerHTML="volume ="+v
+                    
+                }
+        }
+        
+    
+    
+    </script>
+</body>
+</html>

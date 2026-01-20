@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="./images/" height="200px" width="200px" id="pic"><br><br>
+    <input type="radio" name="sel" value="flower" onclick="picture('123.webp')" >Flower
+    <input type="radio" name="sel" value="car" onclick="picture('888.webp')" >car
+    <input type="radio" name="sel" value="dog" onclick="picture('345.webp')" >dog
+    <input type="radio" name="sel" value="fruit" onclick="picture('666.webp')" >fruit
+    <input type="radio" name="sel" value="phone" onclick="picture('111.webp')" >phone
+    
+    
+    <script>
+        
+        function picture(picc)
+        { var sele =  document.getElementById("pic")
+            sele.src="./images/"+picc
+        }
+    </script>
+</body>
+</html>

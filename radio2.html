@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Enter Customer Name :<input type="text" id="nm"><br>
+    <h1>Gender</h1>
+    <input type="radio" name="gender" value="Male" onclick="getRad(event)">Male<br>
+    
+    <input type="radio" name="gender" value="Female" onclick="getRad(event)">Female<br>
+    
+    <input type="radio" name="gender" value="Others" onclick="getRad(event)">Others<br>
+    
+   
+    <button onclick="show()">Submit</button>
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <script>
+           var rd;
+        function getRad(e)
+        {
+         
+            rd=e.target.value
+            alert("You have Selected : "+rd)
+         
+        }
+        function show()
+        {
+            var n = document.getElementById("nm").value;
+            document.getElementById("res1").innerHTML="Name : "+n;
+            document.getElementById("res2").innerHTML="Gender: "+rd
+
+        
+        }
+    </script>
+</body>
+</html>

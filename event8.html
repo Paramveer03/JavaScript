@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>
+    Enter Full name:</td>
+    <td> <input type="text" id="num1" name="customer's name" onkeyup="display(event)"><br></td>
+            </tr>
+            <tr>
+                <td>
+    Enter First name:</td>
+    <td> <input type="text" id="num2" name="first name"><br></td>
+    </tr>
+    <tr>
+        <td>
+    Enter Last name:
+    </td>
+    <td> <input type="text" id="num3" name="last name"><br></td>
+    </tr>
+    </table>
+    Enter Email: <input type="email" id="num4" name="email"><br>
+    Enter Password: <input type="password" id="num5" name="password"><br>
+    Enter Father's name: <input type="text" id="num6" name="father's name"><br>
+    Enter Mother's name: <input type="text" id="num7" name="mother's name"><br>
+    Male: <input type="radio" name="gender" value="male" onclick="rad(event)"><br>
+    Female: <input type="radio" name="gender" value="female" onclick="rad(event)"><br>
+    Others: <input type="radio" name="gender" value="others" onclick="rad(event)"><br>
+    City:
+    <select id="city">
+
+        <option value="">--city--</option>
+        <option value="yamuna nagar">yamuna nagar</option>
+        <option value="jagadhri">jagadhri</option>
+        <option value="radaur">radaur</option>
+        <option value="mullana">Mullana</option>
+    </select>
+    <button onclick="show()">submit</button>
+    <button onclick="re()">reset</button>
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <h1 id="res3"></h1>
+    <h1 id="res4"></h1>
+    <h1 id="res5"></h1>
+    <h1 id="res6"></h1>
+    <h1 id="res7"></h1>
+    <h1 id="res8"></h1>
+    <h1 id="res9"></h1>
+    
+    
+    
+    <script>
+        var rd="";
+        function display(e)
+        {
+         var a= e.target.value;
+            document.getElementById("res2").innerHTML="customer's name="+a
+        }
+        function rad(e)
+        {
+            rd=e.target.value
+            document.getElementById("").innerHTML
+        }
+       
+        function show()
+        {
+            document.getElementById("res1").innerHTML="gender="+rd
+             var a=document.getElementById("num1").value
+             document.getElementById("res2").innerHTML="customer's name="+a
+             var b=document.getElementById("num2").value
+             document.getElementById("res3").innerHTML="first name="+b
+             var c=document.getElementById("num3").value
+             document.getElementById("res4").innerHTML="last name="+c
+             var d=document.getElementById("num4").value
+             document.getElementById("res5").innerHTML="email="+d
+             var e=document.getElementById("num5").value
+             document.getElementById("res6").innerHTML="password="+e
+             var f=document.getElementById("num6").value
+             document.getElementById("res7").innerHTML="father's name="+f
+             var g=document.getElementById("num7").value
+             document.getElementById("res8").innerHTML="mother's name="+g
+             var sol = document.getElementById("city").value
+             document.getElementById("res9").innerHTML="city="+sol
+        }
+        var sol
+        function getRad(e)
+        
+        {
+            
+            sol=e.target.value 
+            document.getElementById("").innerHTML
+        }
+        function re()
+        {
+            document.getElementById("num1").value=""
+            document.getElementById("num2").value=""
+            document.getElementById("num3").value=""
+            document.getElementById("num4").value=""
+            document.getElementById("num5").value=""
+            document.getElementById("num6").value=""
+            document.getElementById("num7").value=""
+           
+         }
+    </script>
+
+</body>
+</html>

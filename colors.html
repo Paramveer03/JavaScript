@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="abc">Hello Everyone</h1>
+    <h2>My Javascript File</h2>
+    <h3>My HTML Code</h3>
+    Enter Background-Color : <input type="color" id="color"  onchange="show()"><br><br>
+    Enter Text-Color : <input type="color" id="color1"  onchange="show1()"><br><br>
+    <button>Change Background Color</button>
+    <script>
+        function show()
+        {
+            var cl = document.getElementById("color").value;
+            document.body.style.backgroundColor=cl;
+        }
+        function show1()
+    
+        {
+            var cl = document.getElementById("color1").value;
+            var head = document.getElementById("abc")
+            head.style.color=cl;
+        }
+    </script>
+</body>
+</html>

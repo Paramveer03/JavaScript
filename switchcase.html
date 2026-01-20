@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var l=parseInt(prompt("Enter length of rectangle"))
+        var b=parseInt(prompt("Enter breadth of rectangle"))
+        var ch=parseInt(prompt("Enter choice"))
+
+        switch(ch)
+        {
+          case 1: var A= l*b
+          document.write(`area of rectangle : ${A}`)
+          break;
+
+          case 2: var p= 2*(l+b)
+          document.write(`perimeter of rectangle : ${p}`)
+          break;
+
+          default: document.write(`wrong choice`)
+        }
+
+    </script>
+</body>
+</html>

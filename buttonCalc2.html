@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    number 1= <input type="text" id="num1"><br>
+    number 2= <input type="text" id="num2"><br>
+    Result= <input type="text" id="num3"><br><br>
+    <button id="btn1" name="+">Add</button>
+    <button id="btn2" name="-">Subtract</button>
+    <button id="btn3" name="*">Multiply</button>
+    <button id="btn4" name="/">Divide</button>
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <h1 id="res3"></h1>
+    <h1 id="res4"></h1>
+
+    <script>
+         var bt1 = document.getElementById("btn1")
+        var bt2 = document.getElementById("btn2")
+        var bt3 = document.getElementById("btn3")
+        var bt4 = document.getElementById("btn4")
+        function calculate(e) {
+            var a = parseInt(document.getElementById("num1").value);
+            var b = parseInt(document.getElementById("num2").value);
+            var btn = e.target.name;
+            var result;
+
+            if (btn === "+") {
+                result = a + b;
+                document.getElementById("num3").value = result;
+                document.getElementById("res1").innerHTML = "Sum = " + result;
+            } else if (btn === "-") {
+                result = a - b;
+                document.getElementById("num3").value = result;
+                document.getElementById("res2").innerHTML = "Subtract = " + result;
+            } else if (btn === "*") {
+                result = a * b;
+                document.getElementById("num3").value = result;
+                document.getElementById("res3").innerHTML = "Multiply = " + result;
+            } else if (btn === "/") {
+                result = a / b;
+                document.getElementById("num3").value = result;
+                document.getElementById("res4").innerHTML = "Divide = " + result;
+            }
+        }
+        bt1.addEventListener("click",calculate)
+        bt2.addEventListener("click",calculate)
+        bt3.addEventListener("click",calculate)
+        bt4.addEventListener("click",calculate)
+    </script>
+</body>
+</html>

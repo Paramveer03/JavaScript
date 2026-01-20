@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h2> Hello Everyone</h2>
+  <p> My Name Is Paramveer Singh</p>
+   <p>This is my Javascript File</p>
+    
+    Enter Background-color : <input type="color" id="color" onchange="show()"><br><br>
+    Enter Text-Color : <input type="color" id="color1"  onchange="show1()"><br><br>
+    Select Text Size
+    <select id="sizeDropdown" onchange="setSize()">
+    <option value="" >size</option>
+    <option value="8px">8</option>
+    <option value="10px">10</option>
+    <option value="12px">12</option>
+    <option value="14px">14</option>
+    <option value="16px">16</option>
+    <option value="18px">18</option>
+    <option value="20px">20</option>
+    <option value="22px">22</option>
+    <option value="23px">24</option>
+    <option value="24px">26</option>
+    <option value="25px">28</option>
+    <option value="26px">30</option>
+    <option value="27px">32</option>
+    <option value="28px">34</option>
+    <option value="29px">36</option>
+    <option value="30px">38</option>
+    <option value="31px">40</option>
+    <option value="32px">42</option>
+    <option value="33px">44</option>
+    <option value="34px">46</option>
+    <option value="35px">48</option>
+    <option value="36px">50</option>
+    
+    
+   </select><br> <br>
+   <button id="B" value="Bold" onclick="abc()">Bold</button>
+   <button id="I" value="Italic" onclick="abi()">Italic</button>
+   <button id="U" value="Underline" onclick="abu()">Underline</button><br><br>
+    
+ 
+
+    <script>
+         function show()
+        {
+            var a = document.getElementById("color").value;
+            document.body.style.backgroundColor=a;
+        }
+        function show1()
+    
+        {
+            var cl = document.getElementById("color1").value;
+            document.body.style.color=cl;
+         
+        }
+        function setSize() {
+            var selectedSize = document.getElementById("sizeDropdown").value;
+            document.body.style.fontSize = selectedSize;
+        }
+        function abc()
+        {
+          var b= document.getElementById("B").value
+          document.body.style.fontWeight= b;
+        }
+        function abi(){
+            var i= document.getElementById("I").value
+            document.body.style.fontStyle= i;
+        }
+        function abu()
+        {
+            var u= document.getElementById("U").value
+            document.body.style.textDecoration= u;
+        }
+    </script>
+    
+</body>
+</html>

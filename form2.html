@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+</head>
+<body>
+    <fieldset style="background-color: rgb(204, 217, 217);">
+        <legend><h2>Student Registration Form</h2></legend>
+        <form action="template 3.html" method="post" onsubmit="return sub()">
+            <b>First Name</b><br>
+            <input type="text" id="num1" name="first name" placeholder="first name"  style="width: 20% ; height: 25px;" oninput="clearError('e1')"><span id="e1" style="color: red;"></span> <br><br>
+
+            <b>Middle Name</b><br>
+            <input type="text" id="num2" name="middle name" placeholder="middle name"  style="width: 20% ; height: 25px;" oninput="clearError('e2')"><span id="e2" style="color: red;"></span><br><br>
+
+            <b>Last Name</b><br>
+            <input type="text" id="num3" name="last name" placeholder="last name"  style="width: 20% ; height: 25px;" oninput="clearError('e3')"><span id="e3" style="color: red;"></span><br><br>
+
+            <b>Select your Course</b><br>
+            <select id="num4" oninput="clearError('e4')">
+                <option value="">--course--</option>
+                <option>B-Tech CSE</option>
+                <option>BCA</option>
+                <option>BBA</option>
+                <option>MBA</option>
+            </select><span id="e4" style="color: red;"></span><br><br>
+
+            <h3 id="num5">Gender</h3>
+            <input type="radio" id="gender" name="Gender" value="Male" oninput="clearError('e5')">Male
+            <input type="radio" id="gender" name="Gender" value="Female" oninput="clearError('e5')">Female
+            <input type="radio" id="gender" name="Gender" value="Others" oninput="clearError('e5')">Others <span id="e5" style="color: red;"></span><br><br>
+
+            <b>Phone no.</b>
+            <input type="tel" id="num6" name="Phone no." placeholder="phone no."  style="width: 20% ; height: 25px;" oninput="clearError('e6')"><span id="e6" style="color: red;"></span><br><br>
+
+            <b>Address</b><br>
+            <input type="text" name="Address" placeholder="Enter Full Address" id="num7" style="width: 85% ; height: 70px;" oninput="clearError('e7')"><span id="e7" style="color: red;"></span><br><br>
+
+            <b>Email ID</b><br>
+            <input type="email" id="num8" name="Email ID" placeholder="@gmail.com"  style="width: 20% ; height: 25px;" oninput="clearError('e8')"><span id="e8" style="color: red;"></span><br><br>
+
+            <b>Password</b><br>
+            <input type="password" id="num9" name="Password" placeholder="minimum 8 digits"  style="width: 20% ; height: 25px;" oninput="clearError('e9')"><span id="e9" style="color: red;"></span><br><br>
+
+            <b>Re-Type Password</b><br>
+            <input type="password" id="num10" name="password"  style="width: 20% ; height: 25px;" oninput="clearError('e10')"><span id="e10" style="color: red;"></span><br><br>
+
+            <button>Submit</button>
+        </form>
+        <form action="FORM.html"><button>Reset</button></form>
+    </fieldset>
+
+    <script>
+        function sub() {
+            var e1 = e2 = e3 = e4 = e5 = e6 = e7 = e8 = e9 = e10 = 0;
+            var a = document.getElementById("num1").value;
+            var b = document.getElementById("num2").value;
+            var c = document.getElementById("num3").value;
+            var d = document.getElementById("num4").value;
+            var e = document.querySelector('input[name="Gender"]:checked');
+            var f = document.getElementById("num6").value;
+            var g = document.getElementById("num7").value;
+            var h = document.getElementById("num8").value;
+            var i = document.getElementById("num9").value;
+            var j = document.getElementById("num10").value;
+
+            if (a == "") {
+                e1 = 1;
+                document.getElementById("e1").innerHTML = "Please Enter First Name";
+            } else {
+                e1 = 0;
+                document.getElementById("e1").innerHTML = "";
+            }
+
+            if (b == "") {
+                e2 = 1;
+                document.getElementById("e2").innerHTML = "Please Enter your Middle Name";
+            } else {
+                e2 = 0;
+                document.getElementById("e2").innerHTML = "";
+            }
+
+            if (c == "") {
+                e3 = 1;
+                document.getElementById("e3").innerHTML = "Please Enter your Last name";
+            } else {
+                e3 = 0;
+                document.getElementById("e3").innerHTML = "";
+            }
+
+            if (d == "") {
+                e4 = 1;
+                document.getElementById("e4").innerHTML = "Please Select your course";
+            } else {
+                e4 = 0;
+                document.getElementById("e4").innerHTML = "";
+            }
+
+            if (!e) {
+                e5 = 1;
+                document.getElementById("e5").innerHTML = "Please Select your Gender";
+            } else {
+                e5 = 0;
+                document.getElementById("e5").innerHTML = "";
+            }
+
+            if (f == "") {
+                e6 = 1;
+                document.getElementById("e6").innerHTML = "Please Enter your phone no.";
+            } else {
+                e6 = 0;
+                document.getElementById("e6").innerHTML = "";
+            }
+
+            if (g == "") {
+                e7 = 1;
+                document.getElementById("e7").innerHTML = "Please Enter your Address";
+            } else {
+                e7 = 0;
+                document.getElementById("e7").innerHTML = "";
+            }
+
+            if (h == "") {
+                e8 = 1;
+                document.getElementById("e8").innerHTML = "Please Enter your E-mail ID";
+            } else {
+                e8 = 0;
+                document.getElementById("e8").innerHTML = "";
+            }
+
+            if (i == "") {
+                e9 = 1;
+                document.getElementById("e9").innerHTML = "Please Enter your Password";
+            } else {
+                e9 = 0;
+                document.getElementById("e9").innerHTML = "";
+            }
+
+            if (j == "") {
+                e10 = 1;
+                document.getElementById("e10").innerHTML = "Please confirm your password";
+            } else if (i != j) {
+                e10 = 1;
+                document.getElementById("e10").innerHTML = "Passwords do not match";
+            } else {
+                e10 = 0;
+                document.getElementById("e10").innerHTML = "";
+            }
+
+            if (e1 == 0 && e2 == 0 && e3 == 0 && e4 == 0 && e5 == 0 && e6 == 0 && e7 == 0 && e8 == 0 && e9 == 0 && e10 == 0) {
+                alert("Data Registered Successfully");
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

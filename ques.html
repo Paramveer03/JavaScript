@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var a= parseInt(prompt("enter the hardness of steel"))
+        var b= parseInt(prompt("enter the carbon content of steel"))
+        var c= parseInt(prompt("enter the textile strength of steel"))
+
+        if(a>50 && b<0.7 && c>5600){
+            document.write(`Grade is 10`)
+        }
+        else if(a>50 && b<0.7 ){
+            document.write(`grade is 9`)
+        }
+        else if( b<0.7 && c>5600){
+            document.write(`Grade is 8`)
+        }
+        else if(a>50 && c>5600){
+            document.write(`Grade is 7`)
+        }
+        else if(a>50 || b<0.7 || c>5600){
+            document.write(`Grade is 6`)
+        }
+        
+
+</script>
+</body>
+</html>

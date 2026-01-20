@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Enter Number of Elements</h3> <input type="text" id="num1"><br><br>
+    <button onclick="getArray()">Input Array</button><br>
+    <button onclick="show()">Show Array</button><br>
+   <button onclick="ShowSq()">Square</button>
+    <h1 id="res"></h1>
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <script>
+        var fr = [];
+        var fr5=[];
+        var ev = []
+        function getArray()
+        {
+            var n = parseInt(document.getElementById("num1").value)
+            for(var i=0; i<n; i++)
+            {
+                fr[i] = prompt("Enter Element at Index : "+i)
+            }
+        }
+        function show()
+        {
+
+            fr5 = fr.map(sum5)
+           
+            ev = fr.filter(Even)
+
+            document.getElementById("res").innerHTML = fr.join("<br>"); 
+            document.getElementById("res1").innerHTML = fr5.join("<br>");
+            document.getElementById("res2").innerHTML = ev.join("<br>");
+
+        }
+        function sum5(ele)
+        {
+            ele=Number(ele)+5;
+            return ele;
+        }
+        function Even(ele)
+        {
+           return ele%2==0;
+        }
+        function square(ele,ind,a)
+        {
+            
+            a[ind]=ele*ele
+            alert(a[ind])
+        }
+        function ShowSq()
+        {
+            
+            fr.forEach(square)
+            document.getElementById("res").innerHTML ="Square <br>"+ fr.join("<br>"); 
+        }
+        </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stone-Paper-Scissors Game</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 750px;
+            margin: 0;
+            background-color: #282c34;
+            color: white;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background-image: url("https://imgs.search.brave.com/mWgrUgZwIvjaXk7ZiBfyNbkrW-DAS_9chhrL2CKSGUc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA0LzI3LzE5LzE5/LzM2MF9GXzQyNzE5/MTk4OV9XZGp2SEM2/UWVVZEY3SFpSWlhU/WVNzVHl1bmlybzgx/QS5qcGc");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #000;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            border: 2px solid #fff;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .button-group label {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        button {
+            margin: 10px 5px;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background-color: #61dafb;
+            border: none;
+            border-radius: 5px;
+            color: #000;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        button:hover {
+            background-color: #21a1f1;
+            transform: scale(1.1);
+        }
+        #result, #scoreboard, #winner {
+            margin-top: 20px;
+            font-size: 1.5em;
+            text-shadow: 2px 1px #000;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.7); 
+        }
+    </style>
+</head>
+<body>
+    <h1 style="background-color: #3c47d8;">Stone-Paper-Scissors</h1></span>
+    <form id="gameForm" onsubmit="return game()">
+        <div class="button-group">
+           <label><b>Stone</b> <input type="radio" id="stone" name="choice" value="stone" required></label><br>
+           <label><b>Paper</b> <input type="radio" id="paper" name="choice" value="paper"></label><br>
+           <label><b>Scissors</b> <input type="radio" id="scissors" name="choice" value="scissors"></label>
+        </div>
+        <button type="submit">Start Game</button>
+    </form>
+    <div id="result"></div>
+    <div id="scoreboard"></div>
+    <div id="winner"></div>
+    <div id="box"></div>
+    
+    <script>
+        var userScore = 0;
+        var computerScore = 0;
+        var roundCount = 0;
+        
+        function game() {
+            var choices = ['stone', 'paper', 'scissors'];
+            var userChoice = document.querySelector('input[name="choice"]:checked').value;
+            var computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            var result;
+           
+            if (userChoice === computerChoice) {
+                result = "It's a tie!";
+            } else if (
+                (userChoice === 'stone' && computerChoice === 'scissors') || 
+                (userChoice === 'paper' && computerChoice === 'stone') || 
+                (userChoice === 'scissors' && computerChoice === 'paper')) {
+                result = "You win this round!";
+                userScore++;
+            } else {
+                result = "You lose this round!";
+                computerScore++;
+            }
+
+            roundCount++;
+            document.getElementById("result").innerText = `You chose ${userChoice}, computer chose ${computerChoice}. ${result}`;
+            document.getElementById("scoreboard").innerText = `Score: You ${userScore} - Computer ${computerScore}`;
+
+            if (roundCount >= 10) {
+                let winner = userScore > computerScore ? "You win the game!" : (userScore < computerScore ? "Computer wins the game!" : "It's a draw!");
+                document.getElementById('winner').innerText = `Final Result: ${winner}`;
+                resetGame();
+            }
+
+            return false
+        }
+
+        function resetGame() {
+            userScore = 0;
+            computerScore = 0;
+            roundCount = 0;
+        }
+    </script>
+</body>
+</html>

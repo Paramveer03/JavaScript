@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Enter Customer Name :<input type="text" id="nm"><br>
+    <h1>Payment Method</h1>
+    <input type="radio" name="pay" value="gpay" onclick="getRad(event)">Gpay<br>
+    
+    <input type="radio" name="pay" value="paytm" onclick="getRad(event)">Paytm<br>
+    
+    <input type="radio" name="pay" value="credit_card" onclick="getRad(event)">Credit card<br>
+    
+    <input type="radio" name="pay" value="debit_card" onclick="getRad(event)">Debit Card<br>
+    <button onclick="show()">Submit</button>
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <script>
+           var rd;
+        function getRad(e)
+        {
+         
+            rd=e.target.value
+            alert("You have Selected : "+rd)
+         
+        }
+        function show()
+        {
+            var n = document.getElementById("nm").value;
+            document.getElementById("res1").innerHTML="Name : "+n;
+            document.getElementById("res2").innerHTML="Payment Method : "+rd
+
+        
+        }
+    </script>
+</body>
+</html>

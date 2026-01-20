@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <script>
+    function cal(x,y)
+    {
+        var s=x+y
+        var m= x*y
+        document.write(`Sum= ${s} and Product= ${m}<br>`)
+
+    }
+    var p= parseInt(prompt("enter  number p"))
+    var q= parseInt(prompt("enter  number q"))
+    var a= parseInt(prompt("enter  number a"))
+    var d= parseInt(prompt("enter  number d"))
+
+    cal(p,q)
+    cal(q,a)
+    cal(p,a)
+    cal(q,d)
+    
+   </script>
+</body>
+</html>

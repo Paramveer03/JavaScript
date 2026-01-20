@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="show()">Show Array</button>
+    <h1 id="res"></h1>
+    <script>
+        function show() {
+            var fr = ["Apple", "Banana", "Kiwi", "Pine Apple", "Guava", "Mango", "Orange"]
+            var randomIndex = Math.floor(Math.random()*fr.length)
+            document.getElementById("res").innerHTML=fr[randomIndex]
+        }
+    </script>
+</body>
+</html>

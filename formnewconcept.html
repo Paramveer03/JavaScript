@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    First Name= <input type="text" id="num1" name="firstname"><span id="e1" style="color: red;"></span><br>
+    Last Name = <input type="text" id="num2" name="lastname"><span id="e2" style="color: red;"></span><br>
+    Email= <input type="text" id="num3" name="email"><span id="e3" style="color: red;"></span><br>
+    Father's Name= <input type="text" id="num4" name="name"><span id="e4" style="color: red;"></span><br> 
+    Mother's Name= <input type="text" id="num5" name="name"><span id="e5" style="color: red;"></span><br> 
+    password = <input type="password" id="num6" name="password"> <span id="e6" style="color: red;"></span><br>
+
+   
+    <button onclick="sub()" name="sub">Submit</button>
+    <button onclick="clr()">Clear</button>
+
+    <h1 id="res1"></h1>
+    <h1 id="res2"></h1>
+    <h1 id="res3"></h1>
+    <h1 id="res4"></h1>
+    <h1 id="res5"></h1>
+    <h1 id="res6"></h1>
+  <script>
+    function clr()
+    {
+        document.getElementById("num1").value=""
+        document.getElementById("num2").value=""
+        document.getElementById("num3").value=""
+        document.getElementById("num4").value=""
+        document.getElementById("num5").value=""
+        document.getElementById("res1").value=""
+        document.getElementById("res2").value=""
+        document.getElementById("res3").value=""
+        document.getElementById("res4").value=""
+        document.getElementById("res5").value=""
+         document.getElementById("res6").value=""
+
+    }
+    function sub()
+    {  
+        var e1=e2=e3=e4=e5=0
+        var a= document.getElementById("num1").value
+        var b=document.getElementById("num2").value
+        var c=document.getElementById("num3").value
+        var d=document.getElementById("num4").value
+        var e=document.getElementById("num6").value
+        var validation1 = /^[A-Za-z]+$/
+          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+          var passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,15}$/;
+
+       if(a=="")
+       {
+      e1=1
+       document.getElementById("e1").innerHTML="Please Enter First Name"
+       }
+       else if(!(validation1.test(a)))
+       {
+         e1=1
+       document.getElementById("e1").innerHTML="Please Enter Character Only"
+      
+       }
+       else{
+
+          e1=0
+          document.getElementById("e1").innerHTML=""
+       }
+       if(b=="")
+       {e2=1
+        document.getElementById("e2").innerHTML="Please Enter your Last Name "
+       }
+       else if(!(validation1.test(b)))
+       {
+         e2=1
+       document.getElementById("e2").innerHTML="Please Enter Character Only"
+      
+       }
+       else{
+          e2=0
+          document.getElementById("e2").innerHTML=""
+       }
+       if(c=="")
+       {
+         e3=1
+        document.getElementById("e3").innerHTML="Please Enter your Email "
+       }
+       else if(!(emailPattern.test(c)))
+       {
+         e3=1
+        document.getElementById("e3").innerHTML="Enter Valid Email eg: xyz@domain"
+       
+       }
+       else{
+          e3=0
+          document.getElementById("e3").innerHTML=""
+       }
+      
+      
+       if(e==""){
+         e6=1
+         document.getElementById("e6").innerHTML="Please Enter password"
+
+       }
+       else if(!(passwordPattern.test(e)))
+       {
+         e6=1
+         document.getElementById("e6").innerHTML="Enter Password between length 8 to 15 and atleast one digit,special character,upper and lowerdigit";
+
+       }
+       else{
+         e6=0
+         document.getElementById("e6").innerHTML=""
+       }
+     if(e1==0 && e2==0 && e3==0 && e4==0 && e5==0 && e6==0)
+    {
+        document.getElementById("res1").innerHTML="First Name: "+a
+       
+        document.getElementById("res2").innerHTML="Last Name: "+b
+        
+        document.getElementById("res3").innerHTML="Email: "+c
+       
+        document.getElementById("res4").innerHTML="Mother's Name: "+d
+       
+        document.getElementById("res5").innerHTML="Father's Name: "+e
+
+        document.getElementById("res6").innerHTML="Password :"+f
+    }
+    }
+  </script>
+</body>
+</html>
